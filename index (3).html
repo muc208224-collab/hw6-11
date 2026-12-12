@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!-- 宣告使用 HTML5；lang="zh-Hant" 表示主要使用繁體中文。 -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="走進台中第二市場，認識百年歷史的六角樓與美食聚落，透過清單、表格、照片、影片與地圖閱讀城市故事。">
+    <meta name="author" content="陳慕希 (D1420532)">
+    <meta name="robots" content="index, follow">
+    <!-- Open Graph 社群分享資訊（尚未公開部署，依作業規定不填入虛構 og:url） -->
+    <meta property="og:title" content="台中第二市場報導｜六角樓與美食的百年記憶">
+    <meta property="og:description" content="從傳統市場的核心建築到人情味小吃，一起探索台中第二市場的百年歷史與舊城美味。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_TW">
+    <title>台中第二市場報導｜六角樓與美食的百年記憶</title>
+
+    <style>
+        /* =========================================================
+           方法二：head 內的 style 元素（集中撰寫整頁共用樣式）
+           配色發想：呼應台中第二市場百年紅磚六角樓，採用紅磚赤陶與暖米布色系
+           ========================================================= */
+
+        /* 元素選擇器：設定全頁字型、行高、文字深褐與暖米底色，並限制閱讀寬度置中 */
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            line-height: 1.8;
+            color: #2d2620;
+            background-color: #f6f1e7;
+            max-width: 860px;
+            margin: 24px auto;
+            padding: 0 20px;
+        }
+
+        /* 元素選擇器：頁首區塊採用深紅磚色背景與圓角框線，突出主標題視覺焦點 */
+        header {
+            background-color: #8f3829;
+            color: #fff9f2;
+            padding: 28px 32px;
+            border-radius: 10px;
+            border-bottom: 5px solid #5c2016;
+            margin-bottom: 20px;
+        }
+
+        /* 群組選擇器：統一主標題與各級次標題的行高與字距 */
+        h1, h2, h3 {
+            line-height: 1.4;
+            letter-spacing: 0.04em;
+        }
+
+        /* 元素選擇器：主標題字級與下外距設定 */
+        h1 {
+            font-size: 1.9rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        /* 元素選擇器：章節標題加入左側暖琥珀粗框線作為視覺引導 */
+        h2 {
+            font-size: 1.38rem;
+            color: #7c2e20;
+            border-left: 6px solid #c97236;
+            padding-left: 12px;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        /* 元素選擇器：第三層小標題設定沉穩橄欖褐色 */
+        h3 {
+            font-size: 1.12rem;
+            color: #4f5236;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* 元素選擇器：段落保持舒適的下方外距 */
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        /* 元素選擇器：頁內導覽目錄設定淺麥色背景與細框線，方便識別連結區 */
+        nav {
+            background-color: #ede3d1;
+            border: 1px solid #d1bfa1;
+            border-radius: 8px;
+            padding: 16px 22px;
+            margin-bottom: 22px;
+        }
+
+        /* 類別選擇器：讓導覽目錄清單在寬螢幕呈現整齊橫向排列，窄螢幕自動換行 */
+        .toc-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 10px 0 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+        }
+
+        /* 元素選擇器：超連結預設顏色與底線清晰化 */
+        a {
+            color: #8f3829;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* 偽類選擇器：滑鼠移入（:hover）與鍵盤 Tab 聚焦（:focus-visible）提供高對比反白提示 */
+        a:hover,
+        a:focus-visible {
+            background-color: #8f3829;
+            color: #fff9f2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            outline: 2px solid #c97236;
+            outline-offset: 2px;
+            text-decoration: none;
+        }
+
+        /* 元素選擇器：水平分隔線改為低調暖灰虛線 */
+        hr {
+            border: 0;
+            border-top: 1px dashed #cbb89a;
+            margin: 24px 0;
+        }
+
+        /* 類別選擇器：各章節區塊（section）使用白底卡片、圓角框線與內距區隔內容 */
+        .report-section {
+            background-color: #ffffff;
+            border: 1px solid #dfd2bc;
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 6px rgba(45, 38, 32, 0.05);
+        }
+
+        /* 元素選擇器：清單縮排與項目間距設定 */
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 元素選擇器：取代舊式 border="1"，使用 border-collapse 合併表格雙線 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        /* 元素選擇器：表格標題字重與下間距 */
+        caption {
+            font-weight: bold;
+            color: #7c2e20;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* 群組選擇器：設定表頭與資料儲存格的框線與內距 */
+        th, td {
+            border: 1px solid #c9b698;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        /* 元素選擇器：表頭儲存格套用暖茶色背景 */
+        th {
+            background-color: #e6d8c0;
+            color: #2d2620;
+        }
+
+        /* 元素選擇器：圖片外框容器（figure）設定淺米底色與置中排版 */
+        figure {
+            margin: 18px 0;
+            padding: 14px;
+            background-color: #faf6ef;
+            border: 1px solid #e0d3bd;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* 元素選擇器：圖片使用 max-width 與 height: auto 確保依比例縮放不變形 */
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* 元素選擇器：圖說文字縮小字級並使用柔和灰褐色 */
+        figcaption {
+            font-size: 0.9rem;
+            color: #5c5247;
+            margin-top: 10px;
+        }
+
+        /* 類別選擇器：建立 16:9 響應式容器，確保 YouTube 影片維持比例且不超出內容區 */
+        .video-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin: 16px 0;
+            border: 1px solid #d1bfa1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 類別選擇器：設定 Google 地圖嵌入外框寬高與邊框，避免窄視窗溢出 */
+        .map-box {
+            width: 100%;
+            height: 320px;
+            border: 1px solid #d1bfa1;
+            border-radius: 8px;
+            display: block;
+            margin: 14px 0;
+        }
+
+        /* ID 選擇器：專門設定補充提醒區塊（aside）的淺苔綠背景與左側粗框線 */
+        #field-tips {
+            background-color: #edf1e4;
+            border: 2px solid #7d8c64;
+            border-left: 8px solid #55643d;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 22px;
+        }
+
+        /* 類別選擇器：回到頁首連結按鈕樣式 */
+        .top-link {
+            display: inline-block;
+            font-weight: bold;
+            font-size: 0.92rem;
+        }
+
+        /* 元素選擇器：頁尾區塊設定上方主題色粗框線與暖麥底色 */
+        footer {
+            background-color: #ede3d1;
+            border-top: 4px solid #8f3829;
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.92rem;
+            color: #4a4137;
+        }
+
+        /* 響應式調整：窄視窗（手機螢幕）自動縮小留白與標題字級 */
+        @media (max-width: 600px) {
+            body {
+                margin: 12px auto;
+                padding: 0 12px;
+            }
+            header, .report-section, #field-tips, footer {
+                padding: 16px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.22rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header 是頁首；id="top" 是下方「回到頁首」連結的目的地。 -->
+    <header id="top">
+        <h1>台中第二市場：六角樓與美食的百年記憶</h1>
+        <p>從傳統市場的核心建築到人情味小吃，一起探索台中的舊城美味。</p>
+        <p>作者：陳慕希（學號：D1420532）｜報導整理日期：<time datetime="2026-10-21">2026 年 10 月 21 日</time></p>
+        <!-- 方法一（行內樣式 1/3）：單獨為頁首教學聲明加上暖杏色與微調字級，與主標題做出層次區隔 -->
+        <p style="color: #f7dfc4; font-size: 0.9rem; margin-bottom: 0;"><small>本文為資料整理型教學報導，非現場採訪紀錄。</small></p>
+    </header>
+
+    <!-- nav 表示導覽區；href="#名稱" 會跳到本頁相同 id 的元素。 -->
+    <nav aria-label="報導目錄">
+        <h2>報導目錄</h2>
+        <ul class="toc-list">
+            <li><a href="#intro">一、市場簡介</a></li>
+            <li><a href="#highlights">二、建築特色與逛市場順序</a></li>
+            <li><a href="#table">三、重點區域比較表</a></li>
+            <li><a href="#photo">四、六角樓照片</a></li>
+            <li><a href="#video">五、影音報導</a></li>
+            <li><a href="#map">六、位置地圖</a></li>
+            <li><a href="#sources">七、資料來源</a></li>
+            <li><a href="#field-tips">走讀小提醒</a></li>
+        </ul>
+    </nav>
+
+    <hr>
+
+    <!-- main 包住本頁主要內容；article 表示可獨立閱讀的完整報導。 -->
+    <main>
+        <article aria-label="台中第二市場專題報導">
+            <!-- 第一章：市場簡介 -->
+            <section id="intro" class="report-section">
+                <h2>一、市場簡介</h2>
+                <p>
+                    台中第二市場（全名為「臺中市公有第二零售市場」）位於台中市中區，自 <strong>1917 年</strong>設立以來，
+                    一直是台中舊城區最重要的常民飲食與消費中心。市場整體呈放射狀建築結構，至今仍保有濃厚的歷史氛圍。
+                </p>
+                <p>
+                    市場內最具標誌性的核心建築為<strong>六角樓</strong>。
+                    這座兩層樓高的六角形通道中心，興建於日治時期，用來聯絡通道並做為觀測市場內秩序與監視用途，
+                    如今已成為第二市場最具特色的歷史地標與文化象徵。
+                </p>
+                <p>
+                    除了獨特的建築結構，第二市場更以聚集眾多傳承數十年的傳統美食而聞名，
+                    包含滷肉飯、菜頭粿、紅茶與肉丸等，是體驗台中古早味與庶民生活的最佳去處。
+                </p>
+                <!-- 方法一（行內樣式 2/3）：使用 mark 突顯本篇報導核心關鍵詞，並以行內樣式自訂底色與內距 -->
+                <p>
+                    市場地址：台中市中區三民路二段 87 號。<br>
+                    閱讀重點：<mark style="background-color: #f9dfb0; color: #5c2016; padding: 2px 6px; border-radius: 4px;">六角樓建築、放射狀通道與傳統美食聚落</mark>。
+                </p>
+            </section>
+
+            <!-- 第二章：建築特色與逛市場順序 -->
+            <section id="highlights" class="report-section">
+                <h2>二、建築特色與逛市場順序</h2>
+                <h3>值得留意的三個特色</h3>
+                <ul>
+                    <li><strong>六角樓核心：</strong>市場中央的六角形建築，是通道匯集與歷史陳列的核心。</li>
+                    <li><strong>放射狀通道：</strong>六條通道自六角樓向外延伸，形成極具特色的空間格局。</li>
+                    <li><strong>美食聚落：</strong>匯集了數十年老字號的古早味小吃，展現台中的傳統飲食文化。</li>
+                </ul>
+
+                <h3>建議逛市場順序</h3>
+                <p>以下是本報導規劃的品嚐與參觀路線建議，並非官方指定路線。</p>
+                <ol>
+                    <li>從三民路主入口進入市場，感受傳統市場活力的早市氛圍。</li>
+                    <li>前往市場中央的六角樓，觀賞其建築結構並閱讀導覽歷史解說。</li>
+                    <li>順著放射狀通道漫步，觀察舊式店鋪與通道交叉點的獨特視覺感。</li>
+                    <li>在美食區品嚐傳統小吃（如菜頭粿、紅茶或滷肉飯），結束充實的巡禮。</li>
+                </ol>
+            </section>
+
+            <!-- 第三章：重點區域比較表（已移除 border="1"，全由 CSS 控制框線與間距） -->
+            <section id="table" class="report-section">
+                <h2>三、重點區域比較表</h2>
+                <table>
+                    <caption>台中第二市場三處重點區域的特色與觀察重點</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">區域名稱</th>
+                            <th scope="col">主要特色</th>
+                            <th scope="col">建議觀察重點</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">六角樓</th>
+                            <td>市場中央核心，兩層樓高六角建築</td>
+                            <td>六角形樓體構造與放射狀通道交會點</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">放射狀通道</th>
+                            <td>自中心向六個方向延伸的走廊</td>
+                            <td>舊式木造屋頂結構與店鋪排列方式</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">美食小吃區</th>
+                            <td>知名老字號傳統美食聚集處</td>
+                            <td>在地傳統飲食文化與熱絡的人情味</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 第四章：六角樓照片 -->
+            <section id="photo" class="report-section">
+                <h2>四、六角樓照片</h2>
+                <figure>
+                    <img
+                        src="photo.jpg"
+                        alt="台中第二市場內具歷史代表性的六角樓建築">
+                    <figcaption>
+                        六角樓是第二市場的中心指標與歷史建築遺構。
+                        圖片來源：<a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府全球資訊網</a>。
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- 第五章：影音報導 -->
+            <section id="video" class="report-section">
+                <h2>五、影音報導</h2>
+                <p>透過下方影片認識台中第二市場與六角樓的歷史，再對照本文介紹的景點細節。</p>
+                <div class="video-box">
+                    <iframe
+                        src="https://www.youtube.com/embed/5-v_sI8tQ7M"
+                        title="台中第二市場歷史與美食介紹影片"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p>
+                    若播放器無法播放，請
+                    <a href="https://www.youtube.com/watch?v=5-v_sI8tQ7M" target="_blank" rel="noopener noreferrer">在 YouTube 觀看第二市場介紹影片（另開分頁）</a>。
+                </p>
+                <p><small>影片為外部作者發布的文化與美食介紹，現場狀況請以最新官方資訊為準。</small></p>
+            </section>
+
+            <!-- 第六章：位置地圖 -->
+            <section id="map" class="report-section">
+                <h2>六、位置地圖</h2>
+                <p>以下為台中第二市場的地理位置與周邊環境，方便您規劃前往路線。</p>
+                <!-- 修正為可正常嵌入之 Google Maps iframe 網址，並使用 .map-box 控制尺寸 -->
+                <iframe
+                    class="map-box"
+                    src="https://maps.google.com/maps?q=%E8%87%BA%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B587%E8%99%9F&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    title="台中第二市場地圖位置"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <p>地址：台中市中區三民路二段 87 號。<br>
+                    若地圖無法顯示，請至
+                    <a href="https://maps.app.goo.gl/CbZQiCiPjDPepVcf8" target="_blank" rel="noopener noreferrer">Google 地圖檢視台中第二市場（另開分頁）</a>。
+                </p>
+            </section>
+
+            <!-- 第七章：資料來源 -->
+            <section id="sources" class="report-section">
+                <h2>七、資料來源</h2>
+                <p>本報導依下列資料整理，路線規劃與觀察建議由作業作者整理。</p>
+                <ul>
+                    <li><a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/91" target="_blank" rel="noopener noreferrer">臺中觀光旅遊網：臺中市公有第二零售市場</a></li>
+                    <li><a href="https://www.tchac.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市文化資產處</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=5-v_sI8tQ7M" target="_blank" rel="noopener noreferrer">YouTube：台中第二市場介紹影片</a></li>
+                    <li><a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">Google 地圖（位置資訊來源）</a></li>
+                </ul>
+                <p><small>資料整理日期：2026 年 10 月 21 日。</small></p>
+            </section>
+        </article>
+    </main>
+
+    <hr>
+
+    <!-- aside 補充資訊：使用 ID 選擇器 #field-tips 設定獨立淺苔綠樣式 -->
+    <aside id="field-tips" aria-label="參訪提醒">
+        <h2>💡 走讀小提醒</h2>
+        <p>出發前與旅遊時，記得這三件事：</p>
+        <ol>
+            <li>美食多多，別忘了攜帶足夠零錢。</li>
+            <li>尊重古蹟並保持環境整潔。</li>
+            <li>以文字或照片記錄觀察；若寫入報導，區分現場觀察與引用資料。</li>
+        </ol>
+    </aside>
+
+    <hr>
+
+    <!-- footer 是頁尾；來源與作者標示。 -->
+    <footer>
+        <p>陳慕希（學號：D1420532）｜台中第二市場報導</p>
+        <p><a class="top-link" href="#top">↑ 回到頁首</a></p>
+        <!-- 方法一（行內樣式 3/3）：為頁尾資料整理聲明加上上方分隔線、上內距與柔和深褐色，與上方連結做出區隔 -->
+        <p style="margin-bottom: 0; padding-top: 10px; border-top: 1px solid #cbb89a; color: #5c5247;">
+            <small>HW06 CSS 美化實作｜延續 HW05 台中第二市場專題報導製作。</small>
+        </p>
+    </footer>
+</body>
+</html>
